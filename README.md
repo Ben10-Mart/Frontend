@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ben10 Mart
+The official campus marketplace exclusively for Bennett University students. Designed with a privacy-first approach to buy, sell, and return lost items anonymously on campus.
 
-## Getting Started
+## Setup Instructions
 
-First, run the development server:
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Configure Environment Variables**
+   Copy `.env.local.example` to `.env.local` and add your Supabase credentials:
+   ```bash
+   cp .env.local.example .env.local
+   ```
+   > Generate keys from your Supabase dashboard (Project Settings -> API).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Database Schema Setup**
+   The application requires several tables, functions, and RLS policies for strict anonymity.
+   - Run the SQL chunks inside `supabase/migrations/00_init.sql` and `01_auth_policies.sql` sequentially in your Supabase SQL Editor to set up the schema, policies, and storage.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Run the Application**
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Learn More
+## Tech Stack
+- Next.js 14 App Router
+- Tailwind CSS + shadcn/ui
+- Supabase (PostgreSQL, Auth, Realtime, Storage)
+- Vercel Deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Built for Bennett University.*
